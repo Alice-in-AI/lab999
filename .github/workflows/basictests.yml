@@ -22,7 +22,7 @@ jobs:
       # Step 3: Run the script and test its output
       - name: Run and verify output
         run: |
-          OUTPUT=$(bash validate.py "pearse mccarthy" "0831122334")
+          OUTPUT=$(python3 validate.py "pearse mccarthy" "0831122334")
           echo "Script output was: $OUTPUT"
           
           if [ "$OUTPUT" == "PASS" ]; then
@@ -32,7 +32,7 @@ jobs:
             echo "Test Failed"
             exit 1
           fi
-          OUTPUT=$(bash validate.py "pearse mccarthy" "08311223344")
+          OUTPUT=$(python3 validate.py "pearse mccarthy" "08311223344")
           echo "Script output was: $OUTPUT"
           
           if [ "$OUTPUT" == "FAIL" ]; then
@@ -42,7 +42,7 @@ jobs:
             echo "Test Failed"
             exit 2
           fi
-          OUTPUT=$(bash validate.py "PearseT mccarthy" "0831122334")
+          OUTPUT=$(python3 validate.py "PearseT mccarthy" "0831122334")
           echo "Script output was: $OUTPUT"
           
           if [ "$OUTPUT" == "PASS" ]; then
